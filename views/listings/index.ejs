@@ -1,0 +1,198 @@
+<% layout('layouts/boilerplate') -%>
+<%= success %>
+
+<style>
+  #filters {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .filter {
+    text-align: center;
+    cursor: pointer;
+    opacity: 0.8;
+  }
+
+  .filter:hover {
+    opacity: 1;
+  }
+
+  .filter p {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+  /* TAX TOGGLE CONTAINER */
+.tax-toggle {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 999px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  margin-left: auto;              /* pushes it to right */
+}
+
+/* SWITCH LABEL */
+.tax-toggle .form-check-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #222;
+  margin-right: 0.5rem;
+  cursor: pointer;
+}
+
+/* SWITCH SIZE */
+.tax-toggle .form-check-input {
+  width: 2.5rem;
+  height: 1.3rem;
+  cursor: pointer;
+}
+
+/* SWITCH OFF */
+.tax-toggle .form-check-input {
+  background-color: #ddd;
+  border-color: #ddd;
+}
+
+/* SWITCH ON (BRAND COLOR) */
+.tax-toggle .form-check-input:checked {
+  background-color: #ff385c;   /* Airbnb-style pink */
+  border-color: #ff385c;
+}
+
+/* REMOVE FOCUS GLOW */
+.tax-toggle .form-check-input:focus {
+  box-shadow: none;
+}
+
+</style>
+
+<body>
+
+  <!-- FILTER ICONS -->
+  <div id="filters">
+    <div class="filter">
+      <div><i class="fa-solid fa-fire"></i></div>
+      <p>Trending</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-bed"></i></div>
+      <p>Rooms</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-mountain-city"></i></div>
+      <p>Iconic Cities</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-mountain"></i></div>
+      <p>Mountains</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-brands fa-fort-awesome"></i></div>
+      <p>Castles</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-person-swimming"></i></div>
+      <p>Amazing Pools</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-campground"></i></div>
+      <p>Camping</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-wheat-awn"></i></div>
+      <p>Farms</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-snowflake"></i></div>
+      <p>Arctic</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-igloo"></i></div>
+      <p>Domes</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-sailboat"></i></div>
+      <p>Boats</p>
+    </div>
+
+    <!-- TAX SWITCH -->
+    <div class="tax-toggle">
+      <div class="form-check-reverse form-switch">
+        <input class="form-check-input" type="checkbox" id="switchCheckDefault">
+        <label class="form-check-label" for="switchCheckDefault">
+          Display total after taxes
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- LISTINGS -->
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 mt-3">
+    <% for (let listing of allListings) { %>
+
+      <a href="/listings/<%= listing._id %>" style="text-decoration:none; color:inherit;">
+        <div class="card col listing-card mb-3">
+
+          <img 
+            src="<%= listing.image?.url || '/images/default.jpg' %>"
+            class="card-img-top"
+            alt="listing-image"
+            style="height:20rem; object-fit:cover;"
+          >
+
+          <div class="card-body">
+            <p class="card-text">
+              <b><%= listing.title %></b><br/>
+
+              <% if (typeof listing.price === 'number') { %>
+                <span 
+                  class="price" 
+                  data-price="<%= listing.price %>">
+                  &#8377;<%= listing.price.toLocaleString("en-IN") %> /night
+                </span>
+              <% } else { %>
+                Price not specified
+              <% } %>
+            </p>
+          </div>
+
+        </div>
+      </a>
+
+    <% } %>
+  </div>
+
+</body>
+
+<script>
+  const taxToggle = document.getElementById("switchCheckDefault");
+  const GST_RATE = 0.18;
+
+  taxToggle.addEventListener("change", () => {
+    const prices = document.querySelectorAll(".price");
+
+    prices.forEach(priceEl => {
+      const basePrice = Number(priceEl.dataset.price);
+
+      if (taxToggle.checked) {
+        const total = Math.round(basePrice * (1 + GST_RATE));
+        priceEl.innerHTML = `&#8377;${total.toLocaleString("en-IN")} /night <small>(incl. taxes)</small>`;
+      } else {
+        priceEl.innerHTML = `&#8377;${basePrice.toLocaleString("en-IN")} /night`;
+      }
+    });
+  });
+</script>
+

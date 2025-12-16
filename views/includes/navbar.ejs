@@ -1,0 +1,109 @@
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top mb-3">
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="/listings">
+      <i class="fa-solid fa-compass"></i>
+    </a>
+
+    <!-- Toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup"
+      aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+      <!-- Left Links -->
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+
+      <!-- SEARCH BAR -->
+      <div class="navbar-nav ms-auto">
+        <form class="d-flex airbnb-search" role="search">
+          <input
+            class="form-control"
+            type="search"
+            placeholder="Search destinations"
+            aria-label="Search"
+          />
+          <button class="search-btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- Auth Links -->
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">Airbnb your home</a>
+
+        <% if (!currUser) { %>
+          <a class="nav-link" href="/signup"><b>Signup</b></a>
+          <a class="nav-link" href="/login"><b>Login</b></a>
+        <% } %>
+
+        <% if (currUser) { %>
+          <a class="nav-link" href="/logout">Log out</a>
+        <% } %>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<style>
+/* ===== Airbnb Search Bar ===== */
+
+.airbnb-search {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 0.5rem 0.35rem 1rem;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  transition: box-shadow 0.2s ease;
+}
+
+/* Input */
+.airbnb-search .form-control {
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.airbnb-search .form-control::placeholder {
+  color: #717171;
+  font-weight: 500;
+}
+
+.airbnb-search .form-control:focus {
+  box-shadow: none;
+}
+
+/* Red circular search icon */
+.search-btn {
+  margin-left: 0.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ff385c;
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-btn i {
+  font-size: 0.9rem;
+}
+
+/* Hover effect */
+.airbnb-search:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+</style>
